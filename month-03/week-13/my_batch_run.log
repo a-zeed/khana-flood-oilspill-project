@@ -1,0 +1,12 @@
+2026-11-28 20:48:48,497 ERROR Failed on broken_layer.gpkg: 'data\batch_input\broken_layer.gpkg' not recognized as being in a supported file format.; It might help to specify the correct driver explicitly by prefixing the file path with '<DRIVER>:', e.g. 'CSV:path'.
+2026-11-28 20:48:48,564 ERROR Failed on no_crs_layer.gpkg: layer has no CRS, so it cannot be reprojected safely
+2026-11-28 20:48:48,721 INFO Reprojected study_area.gpkg from EPSG:4326: 1 MultiPolygon features
+2026-11-28 20:48:48,849 INFO Reprojected waterways_lines_clipped.gpkg from EPSG:4326: 49 MultiLineString features
+2026-11-28 20:48:48,923 INFO Reprojected waterways_points_clipped.gpkg from EPSG:4326: 2 Point features
+2026-11-28 20:48:48,933 INFO Finished 5 files in 0.5 seconds
+2026-11-28 20:50:07,447 ERROR Failed on broken_layer.gpkg: 'data\batch_input\broken_layer.gpkg' not recognized as being in a supported file format.; It might help to specify the correct driver explicitly by prefixing the file path with '<DRIVER>:', e.g. 'CSV:path'.
+2026-11-28 20:50:07,508 ERROR Failed on no_crs_layer.gpkg: layer has no CRS, so it cannot be reprojected safely
+2026-11-28 20:50:07,509 INFO Skipping study_area.gpkg, output already exists
+2026-11-28 20:50:07,510 INFO Skipping waterways_lines_clipped.gpkg, output already exists
+2026-11-28 20:50:07,510 INFO Skipping waterways_points_clipped.gpkg, output already exists
+2026-11-28 20:50:07,520 INFO Finished 5 files in 0.2 seconds

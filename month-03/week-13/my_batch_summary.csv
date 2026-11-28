@@ -1,0 +1,6 @@
+file,status,features,geometry,crs_in
+broken_layer.gpkg,failed,,,
+no_crs_layer.gpkg,failed,,,
+study_area.gpkg,skipped,,,
+waterways_lines_clipped.gpkg,skipped,,,
+waterways_points_clipped.gpkg,skipped,,,

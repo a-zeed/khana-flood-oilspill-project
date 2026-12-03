@@ -1,0 +1,8 @@
+2026-12-03 13:34:03,404 INFO Loaded 32 cells, 6 spills, 49 waterway lines, 32 flood rows
+2026-12-03 13:34:03,413 INFO Reprojected everything to EPSG:32632
+2026-12-03 13:34:03,850 INFO Analysis complete
+2026-12-03 13:34:03,851 WARNING 3 spills fall outside every cell
+2026-12-03 13:34:03,853 INFO Check passed: every flood percentage is between 0 and 100
+2026-12-03 13:34:03,858 WARNING 1 cell(s) have no raster value (too small or outside the raster): ['C30']
+2026-12-03 13:34:04,883 INFO Wrote outputs to month-03\week-14\outputs
+2026-12-03 13:34:04,884 INFO Pipeline finished in 1.7 seconds

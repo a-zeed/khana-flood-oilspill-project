@@ -45,3 +45,31 @@ Project CRS: EPSG:32632 (UTM zone 32N, Khana LGA)
 - data/processed/khana_ndvi.tif and khana_ndwi.tif: made by my_index.py from those bands, cut to the Khana outline and cloud masked. Not committed.
 - data/raw/dem.tif and the Landsat bands for scene LC09_L2SP_191055_20260115_20260117_02_T1: the Ibadan North teaching rasters from the starter data. Not committed.
 - Other Landsat files in data/raw/landsat (scenes from 23 January 2026 and 31 July 2025) were downloaded while choosing a scene and are not used. Not committed.
+
+## Oil spill records — Nigerian Oil Spill Monitor (Month 3)
+- Source: Nigerian Oil Spill Monitor (oilspillmonitor.ng), run by NOSDRA, read from its live API by month-03/week-11/get_spills.py
+- Retrieved: 2026-11-11
+- File: data/raw/khana_spills_api.csv
+- Record count: 6 (3 matched Khana by LGA name, 3 more kept because they fall inside the Khana coordinate box)
+- Key columns: id, status, company, incidentnumber, incidentdate, contaminant, estimatedquantity, cause, sitelocationname, latitude, longitude, lga, statesaffected, matched_by_lga_name
+- Note: incident dates run from 1994 to 2026, so a spill and a flood in the same place did not necessarily happen at the same time. The public record is incomplete. Three of the six points fall outside the Khana cells, and two of those name Oyigbo and Tai LGAs.
+
+## Flood extents — UNOSAT (Month 3)
+- Source: UNOSAT satellite-detected flood extents for Nigeria, from the Humanitarian Data Exchange (HDX)
+- Event FL20221019NGA: October 2022 flood
+- Event FL20240902NGA: 2024 flood, newest window 9 to 13 November 2024
+- Resolution: 375 m (VIIRS), so coarse, and the confidence of the 2024 layer is marked "to be evaluated"
+- Clipped to Khana by month-03/week-11/prepare_flood.py: data/processed/khana_flood_2022.gpkg (6.82 km2, 1.3 percent of Khana, 25.9 percent cloud) and data/processed/khana_flood_2024.gpkg (17.95 km2, 3.4 percent, 0.3 percent cloud)
+- Note: the flood shows exposure on one date in each year, not how often a place floods.
+
+## 5 km cells and cell statistics (Weeks 11 and 12)
+- data/processed/khana_cells_spills_floods.gpkg (and .csv): 32 cells made by month-03/week-11/my_count.py as a 5 km grid over the Khana outline, EPSG:32632; edge cells are smaller than 25 km2. Columns: cell_id, cell_km2, spill_count, flood_2022_pct, flooded_2022, flood_2024_pct, flooded_2024, spill_and_flood.
+- month-03/week-12/khana_cell_zonal_stats.csv: one row per cell from my_zonal.py. Columns: cell_id, mean_elevation_m, mean_ndvi, mean_ndwi, spill_count, flood_2022_pct, flood_2024_pct.
+
+## Inputs read by the Week 14 pipeline
+- data/processed/khana_cells_spills_floods.gpkg (polygons)
+- data/raw/khana_spills_api.csv (points from a coordinate CSV)
+- data/waterways_lines_utm32.gpkg (OSM waterway lines clipped to Khana: 49 lines, from the 76 extracted)
+- month-03/week-12/khana_cell_zonal_stats.csv (table joined by cell name)
+- data/raw/n04_e007_1arc_v3.tif (elevation raster, not committed)
+- data/processed/khana_ndvi.tif (NDVI raster, not committed)

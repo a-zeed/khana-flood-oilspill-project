@@ -45,3 +45,16 @@ The idea that finally clicked this month was splitting code into small functions
 11. **Week 11**: CRS and spatial operations. Reprojected to EPSG:32632 and measured Khana's area (523.4 km2), waterway length (94.45 km), spills per 5 km cell and flood water from two UNOSAT layers.
 12. **Week 12**: Rasters. Computed NDVI and NDWI for Khana LGA and summarised them, with mean elevation, per 5 km grid cell.
 13. **Week 13**: Batch processing. my_batch.py reprojects and summarises Khana GeoPackage layers for every file in a folder and logs each run.
+14. **Week 14**: Pipeline. One command builds spill, waterway, elevation, vegetation and flood indicators for the 32 cells of Khana LGA.
+
+### Month 3 reflection
+
+The idea that finally clicked this month was that a pipeline is the same work from Weeks 10 to 12 put in a fixed order,
+with the functions in cell_tools.py and every choice in one settings block,
+so I could delete the outputs folder, run one command and get identical results back.
+What is still fuzzy is how to tell whether an input is good enough to trust:
+my first Landsat scene was full of harmattan haze, and cell C30 is too small to cover a raster pixel, so it has no elevation or NDVI.
+I also kept hitting setup problems, like Windows blocking rasterio until I restarted the laptop,
+and I am still learning to tell a problem in my code from a problem with my computer.
+My pipeline shows that only 3 of the 6 spill records fall inside Khana's cells, in C18 and C24,
+and both of those cells also had flooding in 2024, but six records are too few to say how exposed Khana really is.
